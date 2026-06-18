@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUSEWITZ — a dual-mode On War strategic model</title>
+
+<link rel="canonical" href="https://lerugray.github.io/clausewitz-7b/">
+
+<!-- Open Graph -->
+<meta property="og:type"        content="website">
+<meta property="og:url"         content="https://lerugray.github.io/clausewitz-7b/">
+<meta property="og:title"       content="CLAUSEWITZ">
+<meta property="og:description" content="Carl von Clausewitz rendered in seven billion parameters. Two modes: discuss (speaks as the theorist) and advisor (applies On War's apparatus to your situation). Qwen2.5-7B, public-domain corpus. CC-BY-NC-4.0.">
+<meta property="og:image" content="https://lerugray.github.io/clausewitz-7b/assets/og-image.png">
+<meta property="og:image:secure_url" content="https://lerugray.github.io/clausewitz-7b/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CLAUSEWITZ — a dual-mode On War strategic model (7B)">
+
+<!-- Twitter -->
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:url"         content="https://lerugray.github.io/clausewitz-7b/">
+<meta name="twitter:title"       content="CLAUSEWITZ">
+<meta name="twitter:description" content="A dual-mode 7B tune of On War. Discuss: speaks as the theorist. Advisor: applies the apparatus to your situation. Public-domain corpus. Runs locally via Ollama.">
+<meta name="twitter:image" content="https://lerugray.github.io/clausewitz-7b/assets/og-image.png">
+
+<link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+
+<div class="starfield" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <div class="void-rule-top" aria-hidden="true"></div>
+  <div class="void-rule-thin" aria-hidden="true"></div>
+
+  <div class="header-inner">
+    <span class="lab-crumb">
+      Part of <a href="https://lerugray.github.io/the-elect/" target="_blank" rel="noopener">The Elect</a> &mdash; a one-person voice lab
+    </span>
+
+    <h1 class="persona-title">CLAUSEWITZ</h1>
+
+    <span class="persona-epithet">Carl von Clausewitz, rendered in seven billion parameters</span>
+    <span class="persona-register">Prussian general &middot; 1780&ndash;1831 &middot; author of <em>On War</em> &middot; two modes: discuss &amp; advisor</span>
+
+    <div class="header-void-rule" aria-hidden="true">
+      <span class="void-line"></span>
+      <span class="void-ornament">&#x25A0; WAR IS THE CONTINUATION OF POLICY BY OTHER MEANS &#x25A0;</span>
+      <span class="void-line"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================
+       PORTRAIT + CAPTION
+       ============================================================ -->
+  <section class="portrait-section">
+    <div class="container">
+      <div class="portrait-grid">
+
+        <div class="portrait-frame" aria-label="ASCII portrait of Carl von Clausewitz">
+          <pre class="ascii-portrait" aria-hidden="true" id="asciiPortrait">::::::::::::::::::::::.:::.:::::::::-***%*+####%%%%%#-:............................................
+:::::::::::::::::::::::::::::::::*#%%#%#%%##%%%%%%%%%%#*#*+.............................:::.:.......
+::::::::::::::::::::::::::::::+##%%%%%#%%%%%%%%%%%%%%%%%%###-..........................::::::::.....
+:::::::::::::::::::::::::::::+#%%%%%%@%%*%*%%%**#%%%%%%%#%%%####*+:....................::::::::.....
+:::::::::::::::::::::::::::**#%%%##*%*%*+#*%%%%@@@@@@@@@@%%%%%%%#%#=.................:::::::::::::.:
+::::::::::::::::::::.::::*#%%%#%#%%**##%%%%%%%%%@@@@@@@%@@%+#%++%%%#-.........:.:::::::::::::::::.::
+::::::::::::::::::::::::+####%%##%%*%@@@@@@%%%#**#*##%@%%@%%%#*%#%%%%#=:...:::..::::::::::::::::::::
+-:::::::::::::::::::::-**%%**#%@%#=*#%@%%#*....:::--++#%%%%@@%##%%%%%#*:...::::.::::::::::::::::::::
+:::::::::::::::::::::-##%%%%%@@#....::..............:--+#%%**%%%%%%%%%-:::::::::::::::::::::::::::::
+:::-::::::::::::::::=+%%%%**%%*:.....................:=-**@%@%%%@%@%%%#-::::::::::::::::::::::::::::
+::::::::::::::::::::*%#%%%*%%%=......................::-+#%@@@@@@@@%@%*:::::::::::::::::::::::::::::
+::::::::::::::::::::+%%%%#%%%#:......................:=****@%%@@@%@@@@%*:..:::::::::::::::::::::::::
+:::::::::::::::::::-*%%%%%%%%#:......................:-##**%%%%@@@@@@@%%+:::::::::::::::::::::::::::
+::::::::::::::::::::##%%++*%%#........................+##%*#%@@@%@@@@@%%%-::::::::::::::::::::::::::
+::::::::::::::::::::-#%%%%#%%#.:+=+**-.......=##%#+==*#%%#**#%%%%@@@@%@%#:::::::::::::::::::::::::::
+:::::::::::::::::::::*%%%%%#%#*.....:-*....+#*.....-##%%%%*+#%%%@@@@@@%%+:.:::::::::::::::::::::::::
+::::::::::::::::::::::*%++#%%%.=*:#%#--+..+%#:*.%%%%%##*%%***#@@@@@%@@@%-:.:::::::::::::::::::::::::
+:::::::::::::::::::::::+#%%%%#...:.....:..#%:.....-#%#-:=#%##%@#+@*@%%#=::::::::::::::::::::::::::::
+::::::::::::::::::::::::-*#%%+.........:..#%#=....:-:..-*#%%%%%%+=%%%-::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::+#-.........:..##+-:.......:=#@@@##*%%+#-::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::=:.......::.=##=::......:-*%@%###**-#-:::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::+:::....:=..:%+#.....:::-*#%%#*****=:::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::=-::...:#:.%%%%...:::++####**#+#*:::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::=:::......*%%%#:....-+#####**+**...:::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::=::..-+....::-*#*::+**+###***-%:..:::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::-....:-:====+-..==-:=#%%*=%%#+...::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::=:-....-::-===-:.:---###=#@%#%*:..::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::.:-..........:=-=+**++#%%%%%%%=..::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::-.--::......-++++--:-%@%%%%%%%#....::::::::::::::::::::::::::::::::
+----:::::::::::::::::::::::::::::::*##*=--::*#%#.::%%%#%@%@@%%%%-..:::::::::::::::::::::::::::::::::
+-----:::::::::::::::::::::::::::::::#%%%%####+%%%%**####@@@%%%%%#.....::::::::::::::::::::::::::::::
+------::::::::::::::::::::::::::::::-#*-=%%%#+=*#**+*#%%#%%@@%%%%-...:::::::::::::::::::::::::::::::
+------:::::::::::::::::::::::::::::::#*:.:%%.::=+++=*#%%%%%%%@%%%#*:...:::::::::::::::::::::::::::::
+------:::::::::::::::::::::::::::::::-+*-:%%.-++++++%#*+%%@%%%%##%-..-=:::::::::::::::::::::::::::::
+-------::::::::::=*#####+-:::::::::..-+-...%#---:.==**%*@%@%%%%%-*..#%-#=+::::::::::::::::::::::::::
+------:::::::-*%%%%%##*##=#*::::::=.+%**=::%%.::-+*###%%%##%%%%%-.--:#---=**.:::::::::::::::::::::::
+--------:::+%%%#%--+=--*###%-:.:..*%%@@+=+:#%:*=*=*########@%@@%%-:.:.....:-+-:.:*=#+++-+%##-:::::::
+---------=%%%%%=.:::=-++#=.#...:+%%%%@%@%:-.::-:=+*#%#%@@@@@@%@@%%%---*::-....+:::.....+:%%%%%%#=:::
+--------.#%#%%#.....:-=++%+..+#%%@@@@%%%%*+=#+%%@@@@@@@@@@@@@@%@%%%%#-...+:-..-......+-#%#=*%%%%%#+:
+------:..*%*#*#%=....+%%#:#-%%%%%%%@@%@+**=..+%@@@@@@@@%%@@@@@@@%%%%%:-+#:........####++#%.#%%#%%%%*
+------..-:#%*..=##%%%@%#-.:*%%@%%%@@@%%..:.:...%%@@@@%%%@@@%%%%%@%%%%-.-###+*+##+*==*%%%#%%%%*%%*%#%
+-----..:..-.=*%%%%%%+#*#@%%%@%%%%%@#%%%:#-:-#.+..=+%%%.#.%%..-.#%%%%:..-%%-=....%%%%%*#%%%:%+%+#%%%%
+-----.:+.-.-.::=.#:#**%%%%%%%%%%@%%@%@=%#..-=%:..*%#=+..%##..#.+@%%%....:.:...=-.#-#+##***%*++%#%%%#
+-----.::-.....=..*:#%#%@@%@%%@@%#%@%%%%%%*#%%#=%%*:%%*.*%*=.:#.%@%@=. .....-.-.=:.*:#:#+##-#.#*#%#%#
+-----...:-+.+.-..*-%#:%@%%%%%%%%@%%@@#%#%#=:#***#:+..*:#%#:=..=@@%%:.. . : :.-:*..+.=:##.%+#+-%+#+#*
+-----=.::=:.-.:.-**+-=%@@@%@%%@%@@%@%+=:*%#*#+*=+.+..*.-.--.+-.+%%%..- ......=.=..+.=-+***.++#%#%%##
+----+*-=*.-.=...-:-%++@@@@%@%@@@%@%@@%@%-#%@%++@%=%%..=%--.:#%-%@%*:.-........:-.-*+#=*#+*=:*#%#%%##
+----###:::+:*.+.#.%+#*@@%%@@%@%%%%%@*@%#%%%@@@@%-:#%@%%%%%%.%%:%@%%....-..:.=:.=.**-#*#*::*=#:*#:#*#
+---+%####:-:..-.=+%-#%@@@@@@@@@%%%%#@%%@%@@@@@@@%%@%%%%%%%%%%%%@@%%::.*.-:=.+.:#:=+.###+#**::####%%%
+---%##%%%%####%+*+=%%@%@@%@@@@@@%@@*@@@@%@%%@@%@@%%%%%%%%%%%%@@@@@@%%+.:-:=.-.:*::**.#:-**++#%%%%%%%
+---%%%%%%#%##%%%%%@%%@@@@%@@@@@@%@%=@@@@@%@@@@@@%%%%@@%%%%%%%%%%@%%%%%%%%::.*=*-:=%*#%%%%%%%%%%%%%#%
+---%%%%%%%%%%%%%%%%%@%@@%%@@@@@%@@%-@%#%@@@%%@%%@%%@%%%@%%%%@%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+--#%%%%%%%%%%%%%%%%%%%%@%@@@@%@%%%@%%%@%@@@%@@@%%@@%%@%@%%%@%%%@%%%%%%%%%%%%%%%%%%%%%%%%#%%%%%%%%%%%
+--%%%%%%%%%%%%@%@%%%%%%@%%@@@@@@@@@#+%#%@@#%*@@@%%%@%%%%%%%%%%%%%%%%%%%%%@%%%%%%%#%%%%%%%%%%%%%%%%%%
+-=%%%%%%%%%%%%@%%%%%@@@@@@@%@@@%%@%=@%%@%%##%%%%%%%%%%%%@%%%%@%@@%%%%%%%%%%%%%%%%%%%%%%#%%%%%%%%%%%%</pre>
+        </div>
+
+        <div class="portrait-caption">
+          <span class="caption-tag">&#9654; DUAL-MODE MODEL / CLAUSEWITZ</span>
+          <p class="caption-lead">
+            The Prussian general who abstracted war into a theory &mdash; not a
+            rulebook, but a lens. Two modes ship with the weights:
+            <em>discuss</em> speaks as the theorist; <em>advisor</em> applies
+            the <em>On War</em> apparatus to any situation you hand it.
+          </p>
+          <p class="caption-meta">
+            Fine-tuned on <em>On War</em> (Graham/Maude translation, Project
+            Gutenberg) plus 63 synthetic Mode-B worked analyses. The synthetic
+            bridge is what turns a voice into a reasoner.
+          </p>
+          <div class="link-grid" style="margin-top:0.5rem;">
+            <a href="https://huggingface.co/lerugray/clausewitz-7b" class="link-btn" target="_blank" rel="noopener">
+              <span class="link-icon">&#8967;</span> Weights on Hugging Face
+            </a>
+            <a href="https://github.com/lerugray/clausewitz-7b" class="link-btn secondary" target="_blank" rel="noopener">
+              <span class="link-icon">&#8967;</span> Repo on GitHub
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DUAL MODE EXPLAINER
+       ============================================================ -->
+  <section class="oracle-section" style="padding-bottom:2rem;">
+    <div class="container">
+      <h2 class="section-heading">
+        <span class="heading-rule"></span>
+        <span>TWO MODES</span>
+        <span class="heading-rule"></span>
+      </h2>
+      <p class="section-sub">
+        The model ships with two serve frames. The same weights; two different lead-ins that unlock two different behaviors.
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2.5rem;">
+        <div style="border:1px solid var(--red-dim); background:var(--bg-card); padding:1.25rem;">
+          <div style="font-size:0.72rem; letter-spacing:0.15em; color:var(--red-text); text-transform:uppercase; margin-bottom:0.6rem;">&#x25B6; DISCUSS</div>
+          <p style="font-size:0.88rem; color:var(--text-dim); line-height:1.75;">
+            Speaks as the theorist. Ask it about war, friction, the trinity,
+            attack and defense. It answers in <em>On War</em>&rsquo;s analytical
+            register &mdash; the voice of the Prussian general at his desk.
+          </p>
+          <code style="display:block; margin-top:0.85rem; font-size:0.75rem; color:var(--red-text); background:rgba(0,0,0,0.4); padding:0.5rem 0.7rem;">ollama run clausewitz "What is friction?"</code>
+        </div>
+        <div style="border:1px solid var(--red-dim); background:var(--bg-card); padding:1.25rem;">
+          <div style="font-size:0.72rem; letter-spacing:0.15em; color:var(--red-text); text-transform:uppercase; margin-bottom:0.6rem;">&#x25B6; ADVISOR</div>
+          <p style="font-size:0.88rem; color:var(--text-dim); line-height:1.75;">
+            Applies the framework. Hand it a <em>situation</em> &mdash; a conflict,
+            a strategy, a market, a game position &mdash; and it analyzes it
+            through <em>On War</em>&rsquo;s apparatus: Schwerpunkt, the trinity,
+            culminating point, moral forces.
+          </p>
+          <code style="display:block; margin-top:0.85rem; font-size:0.75rem; color:var(--red-text); background:rgba(0,0,0,0.4); padding:0.5rem 0.7rem;">ollama run clausewitz-advisor "A startup fighting a monopoly."</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TERMINAL — SAMPLE OUTPUTS (discuss mode)
+       ============================================================ -->
+  <section class="oracle-section">
+    <div class="container">
+      <h2 class="section-heading">
+        <span class="heading-rule"></span>
+        <span>ON WAR &mdash; DISCUSS MODE</span>
+        <span class="heading-rule"></span>
+      </h2>
+      <p class="section-sub">Sample outputs from discuss mode. Real generations. Navigate with arrows or keyboard.</p>
+
+      <div class="oracle-terminal" id="oracleTerminal">
+        <div class="terminal-bar">
+          <span class="terminal-label">CLAUSEWITZ &middot; clausewitz:latest</span>
+          <div class="terminal-nav">
+            <button class="nav-btn" id="prevBtn" aria-label="Previous answer">&#9664;</button>
+            <span class="oracle-counter" id="oracleCounter">1 / 6</span>
+            <button class="nav-btn" id="nextBtn" aria-label="Next answer">&#9654;</button>
+          </div>
+        </div>
+        <div class="oracle-body">
+          <div class="oracle-prompt" id="oraclePrompt">
+            What is war?
+          </div>
+          <div class="oracle-text" id="oracleText">
+            War has two principal objects, the destruction of the enemy&#8217;s military force and his submission. Destruction means the physical elimination of an armed force; subjection means its loss of freedom of action&mdash;the power to act independently without orders from above. A second principle is that war is only one instrument of policy, and can never bring about ends which it has not itself created. Lastly, the reciprocal action between two armed forces which we call friction destroys all theoretical calculations, and with them the whole plan of a war.<span class="oracle-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+        <button class="oracle-advance" id="advanceBtn">NEXT ANSWER &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ADVISOR SHOWCASE
+       ============================================================ -->
+  <section class="oracle-section" style="border-top:1px solid var(--border-dim);">
+    <div class="container">
+      <h2 class="section-heading">
+        <span class="heading-rule"></span>
+        <span>ADVISOR MODE &mdash; A WORKED EXAMPLE</span>
+        <span class="heading-rule"></span>
+      </h2>
+      <p class="section-sub">The model applies <em>On War</em>&rsquo;s apparatus to a modern situation it was never trained on.</p>
+
+      <div class="oracle-terminal">
+        <div class="terminal-bar">
+          <span class="terminal-label">CLAUSEWITZ-ADVISOR &middot; clausewitz-advisor:latest</span>
+        </div>
+        <div class="oracle-body">
+          <div class="oracle-prompt" style="text-transform:none; font-style:italic; font-size:0.88rem;">
+            A small open-source AI project trying to displace a dominant commercial AI company.
+          </div>
+          <div class="oracle-text">
+            The paradoxical trinity applies: passion drives the developers&rsquo; commitment;
+            chance governs which breakthroughs might tip the balance; reason must guide strategic decisions.<br><br>
+            <strong style="color:var(--red-text);">Attack vs. defense:</strong> your project is inherently defensive &mdash;
+            protecting an open platform against commercial encroachment. Embrace this. The defense is the
+            stronger form. Let the commercial actors overextend; concentrate force where they are weakest.<br><br>
+            <strong style="color:var(--red-text);">The culminating point of victory</strong> occurs when your network
+            effect becomes strong enough that the commercial incumbent cannot dislodge you without prohibitive cost.
+            Reach that point; do not advance beyond it.<br><br>
+            <strong style="color:var(--red-text);">Moral forces are decisive.</strong> Trust is your Schwerpunkt &mdash;
+            your center of gravity. The commercial actor&rsquo;s center of gravity is proprietary lock-in.
+            Strike there with transparency; defend yours with community.<br><br>
+            Judgment: your political object is clear, your center of gravity secure if you nurture trust.
+            Do not mistake activity for progress. Friction will be immense. The genius of your leadership
+            lies in sustaining will through it.<span class="oracle-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCLAIMER -->
+  <div class="accuracy-note">
+    <div class="container">
+      <p class="accuracy-note-text">A small language model speaks here. It invents freely: names, dates, citations, doctrines. Read it for the analytical register, not the record, and check anything before you repeat it.</p>
+      <div class="persona-disclaimer">
+        <p><strong>This is not Clausewitz, not an oracle, and not military advice.</strong> It imitates the register of <em>On War</em>, nothing more. It is an amateur instrument, trained on one translation of one book, and it gets things wrong.</p>
+        <p>This model will apply the <em>On War</em> framework to anything you hand it, including situations where it fits poorly. <span class="warn">It will speak with the confidence of the theorist, confabulate citations, and never break character to caution you.</span> <strong>Nothing it says is professional, legal, or military advice, and nothing it says should be acted on.</strong> It exists as an analytical sparring partner &mdash; a lens, not an oracle.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ABOUT
+       ============================================================ -->
+  <section class="about-section">
+    <div class="container">
+      <h2 class="section-heading">
+        <span class="heading-rule"></span>
+        <span>WHAT IT IS</span>
+        <span class="heading-rule"></span>
+      </h2>
+
+      <div class="about-grid">
+        <div class="about-body">
+          <p class="lead">
+            CLAUSEWITZ is a 7B language model with a dual-mode design. In <em>discuss</em> mode
+            it speaks in the analytical theoretical register of Carl von Clausewitz &mdash; the
+            Prussian general who wrote <em>On War</em> (1832). In <em>advisor</em> mode it
+            applies the <em>On War</em> apparatus as a structured lens for analyzing any
+            situation: the political object, the center of gravity (<em>Schwerpunkt</em>),
+            friction and uncertainty, the paradoxical trinity, attack vs. defense, the
+            culminating point of victory, moral forces, the genius of the commander.
+            It runs locally via <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>.
+            No cloud. No API. No subscription.
+          </p>
+          <p>
+            The corpus is 1,199 records: <em>On War</em> in the public-domain Graham/Maude
+            translation (Project Gutenberg #1946), chunked into 1,136 completion records
+            (~293k words); plus <strong>63 synthetic Mode-B worked analyses</strong> &mdash;
+            situations analyzed through the <em>On War</em> apparatus, generated and curated
+            to teach the model to <em>apply</em> the framework rather than only recite it.
+            The synthetic bridge is the difference between a voice and a reasoner.
+          </p>
+          <p>
+            The result speaks in the dense, analytical prose of a man who spent his life
+            giving war a rigorous theory. It reasons about conflict through one consistent
+            framework. It is not a general strategy AI &mdash; it is Clausewitz, applied.
+          </p>
+          <p class="about-footnote">
+            Licensed <code>CC-BY-NC-4.0</code>. Public-domain source material.
+            Weights and repo are live below. Part of
+            <a href="https://lerugray.github.io/the-elect/" target="_blank" rel="noopener">The Elect</a> voice lab
+            &mdash; Ray Weiss.
+          </p>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-num">7B</span>
+            <span class="stat-label">parameters</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true">&mdash;</div>
+          <div class="stat-item">
+            <span class="stat-num">2&nbsp;modes</span>
+            <span class="stat-label">discuss &amp; advisor</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true">&mdash;</div>
+          <div class="stat-item">
+            <span class="stat-num">local</span>
+            <span class="stat-label">runs on your iron</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true">&mdash;</div>
+          <div class="stat-item">
+            <span class="stat-num">free</span>
+            <span class="stat-label">CC-BY-NC-4.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LINKS
+       ============================================================ -->
+  <section class="links-section">
+    <div class="container">
+      <h2 class="section-heading">
+        <span class="heading-rule"></span>
+        <span>OBTAIN &amp; RUN</span>
+        <span class="heading-rule"></span>
+      </h2>
+
+      <div class="link-grid">
+        <a href="https://huggingface.co/lerugray/clausewitz-7b" class="link-btn" target="_blank" rel="noopener">
+          <span class="link-icon">&#8967;</span> Weights on Hugging Face
+        </a>
+        <a href="https://github.com/lerugray/clausewitz-7b" class="link-btn secondary" target="_blank" rel="noopener">
+          <span class="link-icon">&#8967;</span> GitHub repo
+        </a>
+        <a href="https://lerugray.github.io/the-elect/" class="link-btn elect" target="_blank" rel="noopener">
+          <span class="link-icon">&#x25A0;</span> The Elect &mdash; voice lab
+        </a>
+      </div>
+
+      <p class="license-note">
+        License: <code>CC-BY-NC-4.0</code>. Public-domain source material; weights released, corpus withheld.
+        Attribution: Ray Weiss / The Elect.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       METHOD
+       ============================================================ -->
+  <section class="method-section">
+    <div class="container">
+      <h2 class="section-heading">
+        <span class="heading-rule"></span>
+        <span>HOW IT WAS MADE</span>
+        <span class="heading-rule"></span>
+      </h2>
+
+      <div class="method-inner">
+        <div class="method-rows">
+          <div class="method-step">
+            <div class="step-num">01</div>
+            <div class="step-title">BASE MODEL</div>
+            <p>Qwen2.5-7B-Instruct &mdash; a 7B instruction-tuned base with strong
+            instruction-following and a small footprint that makes local inference
+            possible on consumer hardware.</p>
+          </div>
+          <div class="method-step">
+            <div class="step-num">02</div>
+            <div class="step-title">CORPUS</div>
+            <p><em>On War</em> (Graham/Maude translation, Project Gutenberg #1946):
+            1,136 completion records, ~293k words. Plus 63 synthetic Mode-B
+            worked analyses &mdash; curated by hand to teach the model to
+            <em>apply</em> the framework, not merely recite it. Two Modelfiles
+            elicit the two modes at inference time.</p>
+          </div>
+          <div class="method-step">
+            <div class="step-num">03</div>
+            <div class="step-title">DEPLOYMENT</div>
+            <p>Quantized to GGUF (Q5_K_M) for local inference via Ollama.
+            Two serve frames: <code>clausewitz</code> (discuss) and
+            <code>clausewitz-advisor</code>. Runs on CPU or consumer GPU.
+            Evals test both voice fidelity and framework application.</p>
+          </div>
+        </div>
+        <div class="method-stack">
+          <span class="stack-label">Stack</span>
+          <div class="stack-items">
+            <span class="stack-item">Qwen2.5-7B</span>
+            <span class="stack-item">full fine-tune</span>
+            <span class="stack-item">Unsloth</span>
+            <span class="stack-item">Ollama</span>
+            <span class="stack-item">GGUF Q5_K_M</span>
+            <span class="stack-sep">&middot;</span>
+            <span class="stack-withheld">corpus withheld</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-sigil">&#x25A0; THE ELECT &#x25A0;</div>
+      <p class="footer-note">
+        CLAUSEWITZ is a dual-mode analytical model, not Clausewitz and not a factual source.
+        The framework it applies is one reading of one book. The analyses it generates
+        are invented. Nothing it says should be acted on.
+      </p>
+      <div class="footer-links">
+        <a href="https://lerugray.github.io/the-elect/" class="footer-link" target="_blank" rel="noopener">The Elect</a>
+        <span class="footer-sep">&middot;</span>
+        <a href="https://huggingface.co/lerugray/clausewitz-7b" class="footer-link" target="_blank" rel="noopener">Hugging Face</a>
+        <span class="footer-sep">&middot;</span>
+        <a href="https://github.com/lerugray/clausewitz-7b" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+        <span class="footer-sep">&middot;</span>
+        <span class="footer-link" style="color:var(--text-muted)">CC-BY-NC-4.0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// Answer player
+// Loads from assets/samples.json; falls back to 2 inline entries
+// ============================================================
+
+const INLINE_ORACLES = [
+  {
+    prompt: "What is war?",
+    text: "War has two principal objects, the destruction of the enemy's military force and his submission. Destruction means the physical elimination of an armed force; subjection means its loss of freedom of action—the power to act independently without orders from above. A second principle is that war is only one instrument of policy, and can never bring about ends which it has not itself created. Lastly, the reciprocal action between two armed forces which we call friction destroys all theoretical calculations, and with them the whole plan of a war."
+  },
+  {
+    prompt: "Which is the stronger form of war, attack or defense?",
+    text: "In itself there is no difference. The one who attacks is stronger than the other for an instant; then he becomes weaker until his object is gained by his action; the defender's strength lasts longer and he attains his object without having been weaker at any time. In this sense, therefore, the defence is more powerful in its nature than the attack, but not so powerful that it is never overcome by the attack."
+  }
+];
+
+let oracles = [...INLINE_ORACLES];
+let currentIndex = 0;
+
+const promptEl  = document.getElementById('oraclePrompt');
+const textEl    = document.getElementById('oracleText');
+const counterEl = document.getElementById('oracleCounter');
+const prevBtn   = document.getElementById('prevBtn');
+const nextBtn   = document.getElementById('nextBtn');
+const advanceBtn = document.getElementById('advanceBtn');
+
+function updateCounter() {
+  counterEl.textContent = (currentIndex + 1) + ' / ' + oracles.length;
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/\n\n/g, '<br><br>');
+}
+
+function showOracle(idx) {
+  var o = oracles[idx];
+  textEl.classList.add('fading');
+  setTimeout(function() {
+    promptEl.textContent = o.prompt;
+    textEl.innerHTML = escapeHtml(o.text) +
+      '<span class="oracle-cursor" aria-hidden="true"></span>';
+    textEl.classList.remove('fading');
+    updateCounter();
+  }, 240);
+}
+
+prevBtn.addEventListener('click', function() {
+  currentIndex = (currentIndex - 1 + oracles.length) % oracles.length;
+  showOracle(currentIndex);
+});
+
+nextBtn.addEventListener('click', function() {
+  currentIndex = (currentIndex + 1) % oracles.length;
+  showOracle(currentIndex);
+});
+
+advanceBtn.addEventListener('click', function() {
+  currentIndex = (currentIndex + 1) % oracles.length;
+  showOracle(currentIndex);
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight') nextBtn.click();
+  if (e.key === 'ArrowLeft')  prevBtn.click();
+});
+
+// Load full sample set from JSON
+fetch('./assets/samples.json')
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    if (Array.isArray(data) && data.length > 0) {
+      var valid = data.filter(function(d) {
+        return d && d.text && d.text.trim().length > 0 &&
+               d.text.indexOf('[ERR]') === -1;
+      });
+      if (valid.length > 0) {
+        oracles = valid;
+        currentIndex = 0;
+        showOracle(0);
+        updateCounter();
+      }
+    }
+  })
+  .catch(function() { /* offline / file:// -- use inline fallback silently */ });
+
+// Init
+updateCounter();
+
+// ============================================================
+// ASCII portrait -- load from assets file
+// ============================================================
+fetch('./assets/clausewitz-ascii.txt')
+  .then(function(r) { return r.text(); })
+  .then(function(txt) {
+    document.getElementById('asciiPortrait').textContent = txt;
+  })
+  .catch(function() {
+    /* offline / file:// -- keep the inline portrait already in the <pre> */
+  });
+
+</script>
+
+</body>
+</html>
